@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <main>
+        <section id="login-sec">
+            <h1>LOGIN USUARIO</h1>
+            <form id="form-sec">
+                <div class="input-login">
+                   <label for="email">Email</label>
+                    <input type="email" id="email" required placeholder="ejemplo@correo.com"> 
+                </div>
+                
+                <div class="input-login">
+                   <label for="password">Password</label>
+                    <input type="password" id="password" required placeholder="******" minlength="&"> 
+                </div>
+
+                <button id="bnt-ingresar">Ingresar</button>
+            </form>
+            <div id="mensajeError" class="errorHiden"></div>
+        </section>
+    </main>
+    <script type="module" src="/login.js"></script>
+</body>
+</html>

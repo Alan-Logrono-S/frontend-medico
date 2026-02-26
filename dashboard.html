@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seccion Medica</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <header>
+        <div>
+            <section>
+                <div>
+                    <span id="saludo-user"></span>
+                    <button id="btn-logout" onclick="logout()">Cerrar Sesion</button>
+                </div>
+            </section>
+            
+            <nav>
+                <button onclick="seccion('pacientes')">Pacientes</button>
+                <button onclick="seccion('especialidades')">Especialidades</button>
+                <button onclick="seccion('citas')">Citas</button>
+            </nav>
+        </div>
+    </header>
+    <div>
+            <main>
+            
+                <section id="sec-pacientes" class="modulo">
+                    <h1>SECCION PACIENTES</h1>
+                    <form id="form-pacientes">
+                        <input type="hidden" id="pa._id">
+                        <input type="text" id="pa-cedula" required placeholder="Cédula">
+                        <input type="text" id="pa-nombre" required placeholder="Nombre">
+                        <input type="text" id="pa-apellido" required placeholder="Apellido">
+                        <div id="into-group">
+                            <label>Fecha Nacimiento</label>
+                            <input type="date" id="pa-fecha" required>
+                        </div>
+                        <input type="text" id="pa-genero" required placeholder="Genero">
+                        <input type="text" id="pa-ciudad" required placeholder="Ciudad">
+                        <input type="text" id="pa-direccion" required placeholder="Direccion">
+                        <input type="text" id="pa-telefono" required placeholder="Telefono">
+                        <input type="email" id="pa-email" required placeholder="Email">
+                        
+                        <button id="btn-save">Ingresar Informacion</button>
+                    </form>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Apellido</th>
+                                <th>Fecha Nacimiento</th>
+                                <th>Genero</th>
+                                <th>Ciudad</th>
+                                <th>Direccion</th>
+                                <th>Telefono</th>
+                                <th>Email</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-pacientes"></tbody>
+                    </table>
+                </section>
+<!--ESPECIALIDADES-->
+                <section id="sec-especialidades" class="modulo" style="display: none;">
+                    <h1>SECCION ESPECIALIDADES</h1>
+                    <form id="form-especialidades">
+                        <input type="hidden" id="es._id">
+                        <input type="text" id="es-codigo" required placeholder="Codigo">
+                        <input type="text" id="es-nombre" required placeholder="Nombre">
+                        <textarea id="es-descripcion" required></textarea>
+                        <button id="btn-save">Ingresar Informacion</button>
+                    </form>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Codigo</th>
+                                <th>Nombre</th>
+                                <th>Descripcion</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-especialidades"></tbody>
+                    </table>
+                </section>
+<!--CITAS-->
+                <section id="sec-citas" class="modulo" style="display: none;">
+                    <h1>SECCION CITAS</h1>
+                    <form id="form-citas">
+                        <input type="hidden" id="ci._id">
+                        <input type="text" id="ci-codigo" required placeholder="Codigo">
+                        <input type="text" id="ci-descripcion" required placeholder="Descripcion">
+
+                        <select id="ci-paciente"><option value="">Seleccionar Paciente</option></select>
+                        <select id="ci-especialidad"><option value="">Seleccionar Especialidad</option></select>
+
+                        <button id="btn-save">Ingresar Informacion</button>
+                    </form>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Codigo</th>
+                                <th>Descripcion</th>
+                                <th>Paciente</th>
+                                <th>Especialidad</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-citas"></tbody>
+                    </table>
+                </section>
+
+            </main>
+    </div>
+</body>
+<script src="/dashboard.js"></script>
+</html>
